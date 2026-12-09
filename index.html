@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ハムスター＆ちくわの爆速HTML/CSSスタジオ｜情報I 第2章（p.62〜65）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+</head>
+<body>
+    <!-- つみべん生物風トップ端末バー -->
+    <header class="pet-header">
+        <div class="header-left">
+            <h1 class="header-title">ハムスター＆ちくわの爆速HTML/CSSスタジオ</h1>
+            <span class="gen-pink-badge">第2章 p.62〜65</span>
+        </div>
+        <div class="header-right">
+            <span class="bgm-credit">BGM: 魔王魂</span>
+            <button type="button" id="btn-suite-mock" class="btn-pet-pill">📋 共通テスト演習</button>
+            <button type="button" id="btn-suite-hub" class="btn-pet-pill">🔥 特訓＆推し</button>
+            <button type="button" id="btn-open-ng" class="btn-pet-pill btn-bug-pill">🐛 バグ図鑑 <span id="hdr-ng-cnt">0/4</span></button>
+            <button type="button" id="btn-audio" class="btn-pet-pill">🔇 消音中</button>
+            <button type="button" id="btn-home" class="btn-pet-pill">🏠 タイトル</button>
+        </div>
+    </header>
+
+    <!-- つみべん生物風 モード切替ピルタブ -->
+    <nav id="stage-nav" class="pet-tabs hidden" aria-label="ステージ切替">
+        <button type="button" class="pet-tab" data-stage="1">🏷️ 1. HTML構造＆相対パス</button>
+        <button type="button" class="pet-tab" data-stage="2">🎨 2. 章末CSSビルダー</button>
+        <button type="button" class="pet-tab" data-stage="3">📱 3. PC⇔スマホ レスポンシブ</button>
+        <button type="button" class="pet-tab" data-stage="4">🐛 4. バグ4箇所デバッグ</button>
+        <button type="button" class="pet-tab" data-stage="5">📝 5. 共テ実践8問</button>
+        <button type="button" class="pet-tab tab-blitz" data-stage="blitz">⚡ 30秒早押し</button>
+        <button type="button" class="pet-tab tab-maker" data-stage="maker">✨ 推しページ制作</button>
+    </nav>
+
+    <main class="app-main">
+        <!-- 外側ネオンイエロー太枠 携帯開発端末筐体 WEBDEV-V10 -->
+        <div class="device-shell">
+            <div class="device-meta-row">
+                <span class="device-model">WEBDEV-V10</span>
+                <div class="device-status-right">
+                    <span class="led-dot" id="device-led"></span>
+                    <span class="device-stage-badge" id="device-stage-badge">[DEV] 🐹 コーディング待機</span>
+                    <span class="device-heart">♥ <strong id="live-heart-val">100</strong></span>
+                </div>
+            </div>
+
+            <!-- ==================== タイトル画面（つみべん生物LCD完全オマージュ！） ==================== -->
+            <section id="screen-title" class="screen active">
+                <div class="lcd-bezel">
+                    <div class="lcd-bezel-top">
+                        <span>ちくわを齧る虚無顔Web開発ハムスター</span>
+                        <span class="lcd-combo-pill">🔥 <strong id="title-combo">0</strong> COMBO</span>
+                    </div>
+
+                    <!-- 方眼紙LCD液晶スクリーン -->
+                    <div class="lcd-screen title-lcd">
+                        <span class="lcd-ribbon">🔥 レスポンシブ対応</span>
+                        <div class="lcd-pet-stage">
+                            <img src="./hamster_avatar.jpg" alt="ドット絵ハムスターとちくわ" class="lcd-pet-sprite">
+                            <div class="lcd-pet-shadow"></div>
+                        </div>
+                        <div class="lcd-mini-bars" aria-hidden="true">
+                            <span style="height:14px;background:#F97316;"></span>
+                            <span style="height:10px;background:#38BDF8;"></span>
+                            <span style="height:18px;background:#0EA5E9;"></span>
+                        </div>
+                    </div>
+
+                    <!-- 漆黒レトロ台詞窓（ネオンイエロー文字） -->
+                    <div class="retro-dialog" id="title-retro-dialog">
+                        「ひまわりの種ではない…ちくわでもない…ただの &lt;h1&gt; タグだハム…」
+                    </div>
+
+                    <div class="lcd-status-row">
+                        <span>🐹 進捗 <strong id="lcd-prog-pct">0%</strong></span>
+                        <span>🐛 バグ図鑑 <strong id="lcd-bug-cnt">0/4個</strong></span>
+                    </div>
+
+                    <!-- つみべん風 4段階リアルタイム進化メーター ＆ ちくわおやつ -->
+                    <div class="evo-care-bar">
+                        <div class="evo-col">
+                            <div class="evo-top-line">
+                                <span id="evo-stage-label">🥚 進化段階：[F] HTMLタマゴ</span>
+                                <span id="evo-next-hint">あと1LABで進化！</span>
+                            </div>
+                            <div class="evo-track"><div id="evo-bar-fill" class="evo-fill" style="width:10%;"></div></div>
+                        </div>
+                        <button type="button" id="btn-feed-chikuwa" class="btn-feed-chikuwa">🍢 ちくわをあげる（残 <strong id="chikuwa-cnt">3</strong>本・名言 <span id="tip-cnt">0/10</span>）</button>
+                    </div>
+                </div>
+
+                <!-- 全冠＆自己ベストバー -->
+                <div class="trophy-bar">
+                    <div class="trophy-item"><span>⭐ 全冠進捗</span><strong id="stat-stars">0 / 5</strong></div>
+                    <div class="trophy-item"><span>⏱️ 8問最速満点</span><strong id="stat-best-time">--</strong></div>
+                    <div class="trophy-item"><span>⚡ 30秒早押し最高</span><strong id="stat-blitz-best">0 pts</strong></div>
+                    <div class="trophy-item"><span>🐛 バグ図鑑</span><strong id="stat-ng-count">0 / 4</strong></div>
+                </div>
+
+                <div class="roadmap-grid">
+                    <button type="button" class="rm-chip" data-jump="1"><strong>LAB 1 <span class="rm-star" id="rm-star-1"></span></strong><span>HTML構造＆相対パス</span></button>
+                    <button type="button" class="rm-chip" data-jump="2"><strong>LAB 2 <span class="rm-star" id="rm-star-2"></span></strong><span>章末CSSビルダー</span></button>
+                    <button type="button" class="rm-chip" data-jump="3"><strong>LAB 3 <span class="rm-star" id="rm-star-3"></span></strong><span>レスポンシブLCD</span></button>
+                    <button type="button" class="rm-chip" data-jump="4"><strong>LAB 4 <span class="rm-star" id="rm-star-4"></span></strong><span>4箇所バグ手術</span></button>
+                    <button type="button" class="rm-chip rm-exam" data-jump="5"><strong>FINAL <span class="rm-star" id="rm-star-5"></span></strong><span>共通テスト実践 8問</span></button>
+                </div>
+
+                <div class="title-actions">
+                    <button type="button" id="btn-start-all" class="btn-neon-primary">▶ WEBDEV-V10 起動！開発スタート</button>
+                    <button type="button" id="btn-start-blitz" class="btn-neon-pink">⚡ 30秒・HTML/CSS早押し</button>
+                    <button type="button" id="btn-start-maker" class="btn-neon-cyan">✨ マイ推しページ制作</button>
+                    <button type="button" id="btn-jump-exam" class="btn-dark-ghost">📝 共通テスト8問だけ挑戦</button>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 1: HTML構造仕分け ＆ サイトマップ相対パスビルダー ==================== -->
+            <section id="screen-stage1" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 1 // p.62〜65（HTML基本構造・サイトマップ・相対パス）</span>
+                        <h2 id="s1-title" class="stage-heading">ROUND 1 / 2：&lt;head&gt; vs &lt;body&gt; vs 単独タグ仕分け</h2>
+                    </div>
+                    <div id="s1-progress" class="badge-counter">0 / 6 仕分け済み</div>
+                </div>
+
+                <!-- ROUND 1: 仕分け -->
+                <div id="s1-sort-wrap">
+                    <div class="mission-bar">
+                        <span class="mission-step active" id="s1-step1">① 下のタグカードをタップ</span>
+                        <span class="mission-arrow">▶</span>
+                        <span class="mission-step" id="s1-step2">② 上の対応ラックへ装着！</span>
+                    </div>
+                    <div id="s1-racks" class="racks-grid"></div>
+                    <div class="tray-box">
+                        <div class="tray-label">🏷️ 仕分け待ちのHTMLタグカード</div>
+                        <div id="s1-tray" class="card-tray"></div>
+                    </div>
+                </div>
+
+                <!-- ROUND 2: サイトマップ＆フォルダ構成 相対パスビルダー -->
+                <div id="s1-path-wrap" class="hidden">
+                    <div class="split-workbench">
+                        <div class="folder-tree-box">
+                            <div class="pane-hdr">📁 プロジェクトのフォルダ構成（p.64〜65）</div>
+                            <pre class="tree-code">my-site/
+├── index.html   ← いま編集中のトップページ
+├── info1.html   ← ちくわ公園の紹介ページ
+├── img/
+│   └── hamster.jpg
+└── css/
+    └── style.css</pre>
+                            <div class="code-line-preview" id="path-code-preview">&lt;img src="___"&gt;</div>
+                        </div>
+
+                        <div class="lcd-mini-panel">
+                            <div class="pane-hdr">📟 方眼LCD プレビュー</div>
+                            <div class="lcd-screen mini-lcd" id="path-lcd-screen">
+                                <div id="path-lcd-status" class="path-lcd-status">🖼️ 画像・CSSの読み込み待機中…</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fix-panel">
+                        <div id="path-prompt" class="fix-prompt"></div>
+                        <div id="path-opts" class="fix-options"></div>
+                    </div>
+                </div>
+
+                <div class="retro-dialog" id="s1-dialog">「&lt;head&gt;はメタデータ、&lt;body&gt;は画面に出る本文だハム！」</div>
+                <div class="stage-footer">
+                    <button type="button" id="btn-s1-next" class="btn-neon-primary hidden">次へ進む ▶</button>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 2: 爆速ライブCSSビルダー（教科書p.66 章末問題8 × 4問） ==================== -->
+            <section id="screen-stage2" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 2 // p.63, p.65, p.66 章末問題8（CSS基本書式・margin・背景色）</span>
+                        <h2 id="s2-title" class="stage-heading">ミッション 1 / 4：段落（p）の文字色を青（blue）にせよ！</h2>
+                    </div>
+                    <div id="s2-progress" class="badge-counter">CSS 1 / 4</div>
+                </div>
+
+                <div class="split-workbench">
+                    <!-- 左：ブロック式 ⇔ ガチ手打ち記述 CSSエディタ -->
+                    <div class="css-editor-col">
+                        <div class="pane-hdr">
+                            <span>⌨️ style.css エディタ</span>
+                            <div class="css-mode-switch">
+                                <button type="button" id="btn-css-mode-block" class="mode-sm-btn active">🧩 ブロック</button>
+                                <button type="button" id="btn-css-mode-type" class="mode-sm-btn">⌨️ ガチ手打ち記述</button>
+                            </div>
+                        </div>
+                        <div class="code-line-preview" id="css-live-code">? { ?: ?; }</div>
+
+                        <!-- かんたんブロック入力 -->
+                        <div id="css-block-wrap">
+                            <div class="css-pick-group">
+                                <div class="pick-lbl">① セレクタ（適用先タグ ※小文字に注意！）</div>
+                                <div class="pick-row" id="css-sel-row">
+                                    <button type="button" class="code-pick-btn" data-sel="p">p</button>
+                                    <button type="button" class="code-pick-btn" data-sel="h3">h3</button>
+                                    <button type="button" class="code-pick-btn" data-sel="img">img</button>
+                                    <button type="button" class="code-pick-btn" data-sel="H3">H3（大文字罠）</button>
+                                </div>
+                            </div>
+                            <div class="css-pick-group">
+                                <div class="pick-lbl">② プロパティ（変更したい項目）</div>
+                                <div class="pick-row" id="css-prop-row">
+                                    <button type="button" class="code-pick-btn" data-prop="color">color</button>
+                                    <button type="button" class="code-pick-btn" data-prop="margin">margin</button>
+                                    <button type="button" class="code-pick-btn" data-prop="background-color">background-color</button>
+                                </div>
+                            </div>
+                            <div class="css-pick-group">
+                                <div class="pick-lbl">③ 値（どう変更するか）</div>
+                                <div class="pick-row" id="css-val-row">
+                                    <button type="button" class="code-pick-btn" data-val="blue">blue</button>
+                                    <button type="button" class="code-pick-btn" data-val="red">red</button>
+                                    <button type="button" class="code-pick-btn" data-val="10px">10px</button>
+                                    <button type="button" class="code-pick-btn" data-val="gray">gray</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ガチ手打ち記述モード（定期テスト対策！） -->
+                        <div id="css-type-wrap" class="hidden">
+                            <div class="pick-lbl">⌨️ 定期テスト本番と同じくキーボードで手打ちしてみよう！（半角）</div>
+                            <input type="text" id="css-type-input" class="css-type-input" placeholder="例: p { color: blue; }" autocomplete="off" spellcheck="false">
+                            <div id="css-type-hint" class="css-type-hint">💡 書式ヒント：セレクタ { プロパティ: 値; }（波かっこ・コロン・セミコロンを忘れずに！）</div>
+                        </div>
+
+                        <div class="css-btn-actions">
+                            <button type="button" id="btn-css-apply" class="btn-neon-primary">⚡ このCSSを実行して判定！</button>
+                            <button type="button" id="btn-ng-no-link" class="btn-ng-try">💥 &lt;link&gt;忘れ体験（BUG #02）</button>
+                        </div>
+                    </div>
+
+                    <!-- 右：方眼LCDライブブラウザ ＋ marginオレンジ可視化＆float実験 -->
+                    <div class="lcd-mini-panel">
+                        <div class="pane-hdr">📟 方眼LCD ライブブラウザ（リアルタイム反映！）</div>
+                        <div class="lcd-screen browser-lcd" id="css-lcd-browser">
+                            <h3 id="lcd-demo-h3" class="lcd-demo-h3">🐹 ちくわ公園の名所ガイド（h3）</h3>
+                            <div class="lcd-demo-body">
+                                <div id="lcd-margin-viz" class="lcd-margin-viz float-on">
+                                    <img src="./hamster_avatar.jpg" alt="名所ハムスター" id="lcd-demo-img" class="lcd-demo-img">
+                                </div>
+                                <p id="lcd-demo-p" class="lcd-demo-p">ここに段落（p）のテキストが表示されます。画像の右にテキストが密着しているので margin: 10px; と float: left; の効果も一目で確認できます！</p>
+                            </div>
+                        </div>
+                        <div class="box-viz-bar">
+                            <label for="sl-margin">📐 margin余白可視化：<strong id="val-margin">0px</strong></label>
+                            <input type="range" id="sl-margin" min="0" max="28" value="0">
+                            <button type="button" id="btn-float-toggle" class="mode-sm-btn active">🔁 float: left; ON</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="retro-dialog" id="s2-dialog">「セレクタ → プロパティ → 値 を選んで、右の方眼LCDで変化を確認するハム！」</div>
+                <div class="stage-footer">
+                    <button type="button" id="btn-s2-next" class="btn-neon-primary hidden">次へ進む ▶</button>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 3: 2025プレ共テ PC⇔スマホ レスポンシブLCD ＆ ハンバーガー vs タブ ==================== -->
+            <section id="screen-stage3" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 3 // 2025プレ共通テスト模試 第2問A（レスポンシブ＆ハンバーガーメニュー）</span>
+                        <h2 id="s3-title" class="stage-heading">CASE 1 / 2：PC ⇔ スマホ レスポンシブLCD切替実験！</h2>
+                    </div>
+                    <div id="s3-progress" class="badge-counter">実験 1 / 2</div>
+                </div>
+
+                <!-- 端末＆レスポンシブ＆ナビ切替コントロールバー -->
+                <div class="resp-ctrl-bar">
+                    <div class="resp-btn-grp">
+                        <button type="button" id="btn-dev-pc" class="resp-btn active">🖥️ PC表示（広画面）</button>
+                        <button type="button" id="btn-dev-sp" class="resp-btn">📱 スマホ表示（狭画面）</button>
+                    </div>
+                    <div class="resp-btn-grp">
+                        <button type="button" id="btn-resp-toggle" class="resp-btn btn-resp-off">⚙️ レスポンシブCSS：OFF</button>
+                        <button type="button" id="btn-nav-mode" class="resp-btn hidden">🍔 ナビ：ハンバーガー(☰)</button>
+                    </div>
+                </div>
+
+                <!-- 無段階レスポンシブ画面幅スライダー ＆ @media ブレークポイント発火メーター -->
+                <div class="resp-slider-bar">
+                    <label for="sl-resp-width">📏 画面幅スライダー（480px以下でスマホ切替！）：</label>
+                    <input type="range" id="sl-resp-width" min="280" max="720" value="720">
+                    <span id="media-query-badge" class="mq-badge">720px // 🖥️ PC通常CSS</span>
+                </div>
+
+                <!-- 方眼LCD レスポンシブ実演スクリーン -->
+                <div class="resp-stage-outer">
+                    <div id="resp-lcd-device" class="lcd-screen resp-lcd view-pc resp-off">
+                        <div class="mock-site-hdr">
+                            <span class="mock-logo">🐹 YourChikuwa</span>
+                            <div class="mock-pc-nav" id="mock-pc-nav">
+                                <span>ホーム</span><span>おすすめ</span><span>お知らせ</span>
+                            </div>
+                            <button type="button" id="mock-ham-btn" class="mock-ham-btn hidden" aria-label="ハンバーガーメニュー">☰</button>
+                        </div>
+
+                        <!-- ハンバーガー展開ドロワー（コンテンツに重なって展開！） -->
+                        <div id="mock-ham-drawer" class="mock-ham-drawer hidden">
+                            <div>🏠 ホーム</div>
+                            <div>🔥 おすすめちくわ</div>
+                            <div>🔔 お知らせ</div>
+                            <div>🛒 カートを見る</div>
+                        </div>
+
+                        <div class="mock-promo-banner" id="mock-promo-banner">📢 期間限定！巨大告知バナー（スマホ狭画面では非表示にして視認性確保！）</div>
+
+                        <div class="mock-cards-grid" id="mock-cards-grid">
+                            <div class="mock-prod-card">
+                                <div class="mock-thumb">🍢</div>
+                                <div class="mock-info"><strong>極上ちくわ</strong><small>¥180</small></div>
+                            </div>
+                            <div class="mock-prod-card">
+                                <div class="mock-thumb">🌻</div>
+                                <div class="mock-info"><strong>特選ひまわり種</strong><small>¥250</small></div>
+                            </div>
+                            <div class="mock-prod-card">
+                                <div class="mock-thumb">🐹</div>
+                                <div class="mock-info"><strong>回し車ターボ</strong><small>¥980</small></div>
+                            </div>
+                        </div>
+
+                        <!-- 常設タブメニュー（比較用） -->
+                        <div id="mock-tab-bar" class="mock-tab-bar hidden">
+                            <span class="tab-item active">🏠 ホーム</span>
+                            <span class="tab-item">🔥 おすすめ</span>
+                            <span class="tab-item">🔔 お知らせ</span>
+                        </div>
+                    </div>
+                    <div id="resp-lcd-caption" class="resp-caption">💡 まず「📱 スマホ表示」を押してレスポンシブOFFの崩壊を体感→次に「⚙️ レスポンシブCSS：ON」で劇的改善を確認！</div>
+                </div>
+
+                <div class="fix-panel">
+                    <div id="s3-prompt" class="fix-prompt"></div>
+                    <div id="s3-options" class="fix-options"></div>
+                </div>
+
+                <div class="retro-dialog" id="s3-dialog">「上のPC⇔スマホ切替とレスポンシブON/OFFを実際に触って体感するハム！」</div>
+                <div class="stage-footer">
+                    <button type="button" id="btn-s3-next" class="btn-neon-primary hidden">次へ進む ▶</button>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 4: 壊れたHTML/CSS「4箇所ライブデバッグ手術」 ==================== -->
+            <section id="screen-stage4" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 4 // p.62〜65 実戦コード読解＆バグ撲滅</span>
+                        <h2 id="s4-title" class="stage-heading">バグ手術 1 / 4：見出しタグの配置場所バグ</h2>
+                    </div>
+                    <div id="s4-progress" class="badge-counter">バグ 1 / 4</div>
+                </div>
+
+                <div class="debug-code-wrap">
+                    <div class="pane-hdr">
+                        <span id="debug-step-badge">🔍 STEP 1：バグがある行をクリックして特定せよ！</span>
+                        <button type="button" id="btn-ng-deploy-bug" class="btn-ng-try">💥 このまま強行デプロイ（BUG #04）</button>
+                    </div>
+                    <div id="debug-lines-box" class="debug-lines-box"></div>
+                </div>
+
+                <div class="fix-panel hidden" id="s4-fix-panel">
+                    <div class="fix-prompt">🩺 STEP 2：特定したバグを直す正しい修正方法を選べ：</div>
+                    <div id="s4-options" class="fix-options"></div>
+                </div>
+
+                <div class="retro-dialog" id="s4-dialog">「バグを見つけて治せば、右上の緑LEDがピカピカに戻るハム！」</div>
+                <div class="stage-footer">
+                    <button type="button" id="btn-s4-next" class="btn-neon-primary hidden">次のバグ手術へ ▶</button>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 5: 共通テスト実践 8問試験 ==================== -->
+            <section id="screen-stage5" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker" id="exam-mode-label">FINAL EXAM // 共通テスト実践（全8問）</span>
+                        <h2 class="stage-heading">Webエンジニア認定試験（HTML・CSS・レスポンシブ）</h2>
+                    </div>
+                    <div class="exam-hud">
+                        <span id="exam-timer" class="badge-timer">⏱️ 00:00</span>
+                        <span id="exam-q-counter" class="badge-counter">第 1 問 / 8</span>
+                        <span id="exam-score-badge" class="badge-score">正解: 0</span>
+                    </div>
+                </div>
+
+                <div class="exam-q-box">
+                    <div class="exam-meta">
+                        <span id="exam-topic" class="exam-topic-pill"></span>
+                        <span id="exam-ref" class="exam-ref-pill"></span>
+                    </div>
+                    <p id="exam-question" class="exam-question-text"></p>
+                </div>
+
+                <div id="exam-choices" class="exam-choices"></div>
+
+                <div id="exam-exp-box" class="exam-exp hidden">
+                    <div id="exam-exp-head" class="exam-exp-head"></div>
+                    <p id="exam-exp-body" class="exam-exp-body"></p>
+                    <div class="elim-box">
+                        <div class="elim-title">✂️ 共通テスト消去法・赤ペンチェック（全4択の根拠）</div>
+                        <div id="exam-elim-list" class="elim-list"></div>
+                    </div>
+                    <button type="button" id="btn-exam-next" class="btn-neon-primary">次の問題へ ▶</button>
+                </div>
+            </section>
+
+            <!-- ==================== 30秒早押し＋2大特化タブ＋誤答即リカバリー表 ==================== -->
+            <section id="screen-blitz" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">SPEED DRILL // テスト直前1分・用語フラッシュ連打</span>
+                        <h2 class="stage-heading">⚡ 30秒・HTML/CSS＆レスポンシブ早押し</h2>
+                    </div>
+                    <div class="exam-hud">
+                        <span id="blitz-score" class="badge-score">0 pts</span>
+                        <span id="blitz-combo" class="badge-counter">0 COMBO</span>
+                    </div>
+                </div>
+
+                <div class="blitz-mode-tabs">
+                    <button type="button" class="blitz-tab active" data-bmode="all" id="btab-all">⚡ 全22問ミックス</button>
+                    <button type="button" class="blitz-tab" data-bmode="html_path" id="btab-html_path">🏷️ HTMLタグ・構造・パス特化</button>
+                    <button type="button" class="blitz-tab" data-bmode="css_resp" id="btab-css_resp">🎨 CSS・レスポンシブ特化</button>
+                </div>
+
+                <div class="blitz-timer-wrap">
+                    <div class="blitz-timer-row">
+                        <span>残り時間</span>
+                        <strong id="blitz-time-text">30.0s</strong>
+                    </div>
+                    <div class="bar-track"><div id="blitz-time-fill" class="blitz-time-fill" style="width:100%;"></div></div>
+                </div>
+
+                <div id="blitz-play-area" class="blitz-play-area">
+                    <div id="blitz-q" class="blitz-q">準備ができたらスタート！</div>
+                    <div id="blitz-opts" class="blitz-opts"></div>
+                    <div id="blitz-mini-fb" class="blitz-mini-fb"></div>
+                </div>
+
+                <div id="blitz-result-area" class="blitz-result-area hidden">
+                    <h3 id="blitz-res-title">⏱️ タイムアップ！</h3>
+                    <div id="blitz-res-stats" class="blitz-res-stats"></div>
+                    <div id="blitz-miss-box" class="blitz-miss-box"></div>
+                    <div class="title-actions">
+                        <button type="button" id="btn-blitz-again" class="btn-neon-pink">⚡ もう1回 30秒チャレンジ！</button>
+                        <button type="button" id="btn-blitz-to-exam" class="btn-neon-primary">📝 共通テスト8問へ挑む</button>
+                        <button type="button" id="btn-blitz-home" class="btn-dark-ghost">🏠 タイトルへ戻る</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== マイ推し紹介ページ・リアルHTML/CSSジェネレーター ==================== -->
+            <section id="screen-maker" class="screen">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">CREATIVE STUDIO // 本物のHTML/CSSソースコードを自動生成！</span>
+                        <h2 class="stage-heading">✨ マイ推し紹介ページ・リアルHTML/CSSジェネレーター</h2>
+                    </div>
+                    <span class="badge-score">メモ帳で .html 保存すれば本当に動く！</span>
+                </div>
+
+                <div class="split-workbench">
+                    <div class="css-editor-col">
+                        <div class="pane-hdr">🎨 自分の推しページをカスタムしよう！</div>
+                        <div class="mk-field">
+                            <label for="mk-h1">見出し &lt;h1&gt;（ページの主題）</label>
+                            <input type="text" id="mk-h1" class="css-type-input" value="私の推しハムスター紹介！">
+                        </div>
+                        <div class="mk-field">
+                            <label for="mk-p">紹介文 &lt;p&gt;（段落テキスト）</label>
+                            <textarea id="mk-p" class="css-type-input" rows="2">毎日ちくわを齧りながらHTMLとCSSを爆速で書いています！</textarea>
+                        </div>
+                        <div class="mk-color-row">
+                            <label>文字色 color：<input type="color" id="mk-color" value="#1E1B4B"></label>
+                            <label>背景色 background-color：<input type="color" id="mk-bg" value="#FEF9C3"></label>
+                        </div>
+                        <div class="mk-field">
+                            <label for="mk-margin">画像の余白 margin：<strong id="mk-margin-val">12px</strong></label>
+                            <input type="range" id="mk-margin" min="0" max="28" value="12">
+                        </div>
+                        <div class="css-btn-actions">
+                            <button type="button" id="btn-mk-copy" class="btn-neon-primary">📋 完成HTML/CSSコードをコピー！</button>
+                            <button type="button" id="btn-mk-back" class="btn-dark-ghost">🏠 タイトルへ戻る</button>
+                        </div>
+                        <div id="mk-copy-toast" class="copy-toast"></div>
+                    </div>
+
+                    <div class="lcd-mini-panel">
+                        <div class="pane-hdr">📟 方眼LCD ライブプレビュー</div>
+                        <div class="lcd-screen browser-lcd" id="mk-lcd-preview">
+                            <div id="mk-page-box" class="mk-page-box">
+                                <h1 id="mk-prev-h1" style="margin:0 0 8px;font-size:1.15rem;">私の推しハムスター紹介！</h1>
+                                <div style="overflow:hidden;">
+                                    <img src="./hamster_avatar.jpg" alt="推し画像" id="mk-prev-img" class="lcd-demo-img" style="margin:12px;">
+                                    <p id="mk-prev-p" style="margin:0;font-size:0.84rem;font-weight:700;">毎日ちくわを齧りながらHTMLとCSSを爆速で書いています！</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pane-hdr">💾 自動生成された本物の HTML + CSS コード</div>
+                        <pre id="mk-code-out" class="tree-code mk-code-out"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== リザルト＆つみべん端末風・王冠進化認定証 ==================== -->
+            <section id="screen-result" class="screen">
+                <div class="lcd-bezel result-bezel">
+                    <div class="lcd-bezel-top">
+                        <span>👑 EVOLUTION COMPLETE // 王冠Webエンジニアへ進化！</span>
+                        <span id="result-rank-badge" class="gen-pink-badge">RANK S</span>
+                    </div>
+                    <div class="hero-wrap">
+                        <img src="./clear_pixel.jpg" alt="王冠ドット絵ハムスター＆ちくわ進化祝賀イラスト" class="hero-img">
+                    </div>
+                    <div class="retro-dialog" id="result-comment">
+                        「全バグ撲滅＆金の王冠へ進化完了ハム！早くケージでひまわりの種とちくわ食べるハム！👑」
+                    </div>
+                </div>
+
+                <div id="id-card" class="id-card">
+                    <div class="id-card-top">
+                        <span class="id-org">📟 WEBDEV-V10 // FULL-STACK HAMSTER LICENSE</span>
+                        <span id="id-time-badge" class="id-time-badge">⏱️ 00:00</span>
+                    </div>
+                    <div class="id-card-body">
+                        <img src="./hamster_avatar.jpg" alt="ハムスター認定写真" class="id-avatar">
+                        <div class="id-info">
+                            <div class="id-title-label">認定されたシュール二つ名</div>
+                            <div id="id-epithet" class="id-epithet">【レスポンシブ王冠神】伝説の爆速ハムスター</div>
+                            <div id="id-score-line" class="id-score-line">共通テスト実践：8 / 8 問正解</div>
+                            <div class="id-bars">
+                                <div class="id-bar-row"><span>HTML＆パス整合</span><div class="id-bar-track"><div id="bar-html" class="id-bar-fill" style="width:100%"></div></div></div>
+                                <div class="id-bar-row"><span>CSS＆レスポンシブ</span><div class="id-bar-track"><div id="bar-css" class="id-bar-fill" style="width:100%"></div></div></div>
+                                <div class="id-bar-row"><span>ちくわ咀嚼力</span><div class="id-bar-track"><div id="bar-chikuwa" class="id-bar-fill" style="width:100%"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="id-stamps" class="id-stamps"></div>
+                </div>
+
+                <div class="passcode-card">
+                    <div class="passcode-label">🔑 Google Classroom 提出用あいことば</div>
+                    <div class="passcode-row">
+                        <code id="passcode-text" class="passcode-val">CSSが効かなくてちくわを齧るハム</code>
+                        <button type="button" id="btn-copy-passcode" class="btn-copy">📋 コピー</button>
+                    </div>
+                    <div id="copy-toast" class="copy-toast"></div>
+                </div>
+
+                <div id="review-section" class="review-section hidden">
+                    <h3>📌 間違えた問題の復習ログ</h3>
+                    <div id="review-list" class="review-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" id="btn-retry-wrong" class="btn-warn hidden">🔥 間違えた問題だけ再特訓する</button>
+                    <button type="button" id="btn-result-maker" class="btn-neon-cyan">✨ マイ推しページを作る！</button>
+                    <button type="button" id="btn-result-blitz" class="btn-neon-pink">⚡ 30秒早押し＆弱点特訓！</button>
+                    <button type="button" id="btn-retry-exam" class="btn-neon-primary">🔄 8問試験にもう一度挑戦</button>
+                    <button type="button" id="btn-back-title" class="btn-dark-ghost">🏠 タイトルへ戻る</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- バグ爆発モーダル -->
+    <div id="modal-disaster" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-hdr">
+                <span id="dis-badge" class="dis-badge">BUG #01</span>
+                <button type="button" id="btn-close-disaster" class="btn-modal-close">✕ 閉じる</button>
+            </div>
+            <h3 id="dis-title" class="dis-title"></h3>
+            <div class="sim-box">
+                <div id="dis-preview-title" class="sim-title"></div>
+                <div id="dis-preview-body"></div>
+            </div>
+            <div id="dis-lesson" class="dis-lesson"></div>
+            <div class="dis-footer">
+                <span id="dis-ng-unlock" class="dis-unlock-pill">🐛 バグ図鑑に記録！</span>
+                <button type="button" id="btn-close-disaster-ok" class="btn-neon-primary">🔧 戻ってデバッグする！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- バグ図鑑モーダル（4/4） -->
+    <div id="modal-ng-gallery" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-hdr">
+                <span class="dis-badge">🐛 Web開発バグ図鑑（反面教師 4/4 コレクション）</span>
+                <button type="button" id="btn-close-ng" class="btn-modal-close">✕ 閉じる</button>
+            </div>
+            <p class="gallery-sub">各LABの絶対パス404・&lt;link&gt;忘れ・スマホ未対応崩壊・強行デプロイをあえて体験すると全4種コンプできるハム！</p>
+            <div id="ng-gallery-banner" class="ng-master-banner hidden">🏆 裏称号解放：全バグを生還した伝説のデバッガーハムスター（4/4）！</div>
+            <div id="ng-gallery-list" class="ng-gallery-list"></div>
+        </div>
+    </div>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./data.js"></script>
+    <script src="./main.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./suite_exam.js"></script>
+</body>
+</html>
