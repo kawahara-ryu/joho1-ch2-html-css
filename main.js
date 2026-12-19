@@ -1161,6 +1161,88 @@
         renderExamQuestion();
     }
 
+    function buildExamVisual(q) {
+        const tp = (q && q.topic) || '';
+        if (tp.includes('マークアップ')) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="HTMLタグの基本構造図">
+                <rect x="44" y="20" width="120" height="44" rx="7" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.8"/><text x="104" y="47" font-size="13" font-family="Consolas,monospace" font-weight="900" fill="#7DD3FC" text-anchor="middle">&lt;h1&gt;</text>
+                <rect x="176" y="20" width="188" height="44" rx="7" fill="#064E3B" stroke="#22C55E" stroke-width="1.8"/><text x="270" y="47" font-size="12.5" font-weight="900" fill="#86EFAC" text-anchor="middle">見出しテキスト</text>
+                <rect x="376" y="20" width="120" height="44" rx="7" fill="#4A044E" stroke="#F472B6" stroke-width="1.8"/><text x="436" y="47" font-size="13" font-family="Consolas,monospace" font-weight="900" fill="#F9A8D4" text-anchor="middle">&lt;/h1&gt;</text>
+                <text x="104" y="79" font-size="10" fill="#BAE6FD" text-anchor="middle">開始タグ</text><text x="270" y="79" font-size="10" fill="#86EFAC" text-anchor="middle">要素の内容</text><text x="436" y="79" font-size="10" fill="#F9A8D4" text-anchor="middle">終了タグ</text>
+            </svg>`;
+        }
+        if (tp.includes('headとbody')) {
+            return `<svg viewBox="0 0 540 100" role="img" aria-label="HTMLのheadとbody構造図">
+                <rect x="20" y="10" width="500" height="80" rx="8" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+                <text x="36" y="26" font-size="10.5" font-family="Consolas,monospace" fill="#94A3B8">&lt;html&gt;</text>
+                <rect x="38" y="34" width="224" height="44" rx="6" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="150" y="53" font-size="11.5" font-family="Consolas,monospace" font-weight="900" fill="#7DD3FC" text-anchor="middle">&lt;head&gt; 設定情報</text>
+                <text x="150" y="69" font-size="9.5" fill="#E2E8F0" text-anchor="middle">文字コード・title・CSS読込</text>
+                <rect x="278" y="34" width="224" height="44" rx="6" fill="#064E3B" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="390" y="53" font-size="11.5" font-family="Consolas,monospace" font-weight="900" fill="#86EFAC" text-anchor="middle">&lt;body&gt; 表示本文</text>
+                <text x="390" y="69" font-size="9.5" fill="#E2E8F0" text-anchor="middle">見出し・段落・画像・リンク</text>
+            </svg>`;
+        }
+        if (tp.includes('役割分担')) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="HTMLとCSSの役割分担図">
+                <rect x="14" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="37" font-size="12" font-weight="900" fill="#7DD3FC" text-anchor="middle">HTML（文書構造）</text><text x="137" y="57" font-size="10" fill="#CBD5E1" text-anchor="middle">見出し・段落・表など骨組み</text>
+                <rect x="280" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/>
+                <text x="403" y="37" font-size="12" font-weight="900" fill="#F9A8D4" text-anchor="middle">CSS（デザイン・装飾）</text><text x="403" y="57" font-size="10" fill="#CBD5E1" text-anchor="middle">色・文字サイズ・余白・配置</text>
+            </svg>`;
+        }
+        if (tp.includes('CSSの基本書式')) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="CSS書式ルール図">
+                <rect x="28" y="18" width="484" height="44" rx="8" fill="#0F172A" stroke="#FACC15" stroke-width="1.8"/>
+                <text x="270" y="45" font-size="14" font-family="Consolas,monospace" font-weight="900" text-anchor="middle">
+                    <tspan fill="#7DD3FC">p</tspan><tspan fill="#FFFFFF"> { </tspan><tspan fill="#86EFAC">color</tspan><tspan fill="#FFFFFF">: </tspan><tspan fill="#FEF08A">blue</tspan><tspan fill="#FFFFFF">; }</tspan>
+                </text>
+                <text x="150" y="79" font-size="10" fill="#7DD3FC" text-anchor="middle">セレクタ</text>
+                <text x="270" y="79" font-size="10" fill="#86EFAC" text-anchor="middle">プロパティ</text>
+                <text x="382" y="79" font-size="10" fill="#FEF08A" text-anchor="middle">値（末尾セミコロン）</text>
+            </svg>`;
+        }
+        if (tp.includes('サイトマップ')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="Webサイトのフォルダ階層ツリー図">
+                <rect x="24" y="16" width="130" height="30" rx="6" fill="#1E3A8A" stroke="#38BDF8"/><text x="89" y="35" font-size="10.5" font-family="Consolas,monospace" fill="#FFF" text-anchor="middle">site/</text>
+                <line x1="89" y1="46" x2="89" y2="74" stroke="#64748B" stroke-width="2"/><line x1="89" y1="58" x2="184" y2="58" stroke="#64748B" stroke-width="2"/><line x1="89" y1="74" x2="310" y2="74" stroke="#64748B" stroke-width="2"/>
+                <rect x="184" y="43" width="110" height="24" rx="5" fill="#064E3B" stroke="#22C55E"/><text x="239" y="59" font-size="10" font-family="Consolas,monospace" fill="#86EFAC" text-anchor="middle">index.html</text>
+                <rect x="310" y="60" width="204" height="24" rx="5" fill="#713F12" stroke="#FACC15"/><text x="412" y="76" font-size="10" font-family="Consolas,monospace" fill="#FEF08A" text-anchor="middle">img/photo.jpg（相対パス）</text>
+            </svg>`;
+        }
+        if (tp.includes('画像配置')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="float leftによる左画像と右テキスト配置図">
+                <rect x="28" y="12" width="484" height="70" rx="8" fill="#0F172A" stroke="#64748B" stroke-width="1.6"/>
+                <rect x="40" y="22" width="220" height="50" rx="6" fill="#0284C7" stroke="#FFF" stroke-width="1.5"/>
+                <text x="150" y="46" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">画像 (float:left / 50%)</text>
+                <text x="150" y="62" font-size="9.5" fill="#E0F2FE" text-anchor="middle">右側に margin 余白</text>
+                <line x1="286" y1="30" x2="492" y2="30" stroke="#86EFAC" stroke-width="3"/><line x1="286" y1="45" x2="492" y2="45" stroke="#86EFAC" stroke-width="3"/><line x1="286" y1="60" x2="440" y2="60" stroke="#86EFAC" stroke-width="3"/>
+                <text x="389" y="74" font-size="9.5" fill="#CBD5E1" text-anchor="middle">回り込む説明文テキスト</text>
+            </svg>`;
+        }
+        if (tp.includes('レスポンシブ')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="PCとスマホのレスポンシブレイアウト図">
+                <rect x="20" y="16" width="250" height="62" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="145" y="32" font-size="10" font-weight="900" fill="#7DD3FC" text-anchor="middle">PC（広い画面 → 横並び3列）</text>
+                <rect x="34" y="40" width="68" height="28" fill="#0284C7" rx="3"/><rect x="111" y="40" width="68" height="28" fill="#0284C7" rx="3"/><rect x="188" y="40" width="68" height="28" fill="#0284C7" rx="3"/>
+                <text x="320" y="52" font-size="14" font-weight="900" fill="#FACC15" text-anchor="middle">⇔</text>
+                <rect x="372" y="10" width="136" height="74" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="440" y="25" font-size="9.5" font-weight="900" fill="#86EFAC" text-anchor="middle">スマホ（縦1列）</text>
+                <rect x="390" y="30" width="100" height="12" fill="#16A34A" rx="2"/><rect x="390" y="46" width="100" height="12" fill="#16A34A" rx="2"/><rect x="390" y="62" width="100" height="12" fill="#16A34A" rx="2"/>
+            </svg>`;
+        }
+        return `<svg viewBox="0 0 540 94" role="img" aria-label="タブメニューとハンバーガーメニュー比較図">
+            <rect x="14" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="137" y="30" font-size="10.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">タブメニュー（常時表示）</text>
+            <rect x="28" y="38" width="66" height="20" fill="#0284C7" rx="3"/><rect x="102" y="38" width="66" height="20" fill="#334155" rx="3"/><rect x="176" y="38" width="66" height="20" fill="#334155" rx="3"/>
+            <text x="137" y="73" font-size="9.5" fill="#CBD5E1" text-anchor="middle">一目で全項目が分かる</text>
+            <rect x="280" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/>
+            <text x="403" y="30" font-size="10.5" font-weight="900" fill="#FEF08A" text-anchor="middle">ハンバーガーメニュー（☰）</text>
+            <rect x="380" y="37" width="46" height="24" fill="#334155" stroke="#FACC15" rx="4"/><text x="403" y="54" font-size="14" fill="#FEF08A" text-anchor="middle">☰</text>
+            <text x="403" y="73" font-size="9.5" fill="#CBD5E1" text-anchor="middle">省スペースだが開くまで隠れる</text>
+        </svg>`;
+    }
+
     function renderExamQuestion() {
         const q = examPool[examIdx];
         const qCounter = document.getElementById('exam-q-counter');
@@ -1176,6 +1258,16 @@
         if (topicEl) topicEl.textContent = q.topic;
         if (refEl) refEl.textContent = q.ref;
         if (qText) qText.textContent = q.question;
+        if (qText && qText.parentNode) {
+            let visEl = document.getElementById('exam-q-visual');
+            if (!visEl) {
+                visEl = document.createElement('div');
+                visEl.id = 'exam-q-visual';
+                visEl.className = 'exam-q-visual';
+                qText.insertAdjacentElement('afterend', visEl);
+            }
+            visEl.innerHTML = buildExamVisual(q);
+        }
         if (expBox) expBox.classList.add('hidden');
 
         const indexed = shuffled(q.choices.map((text, origIdx) => ({
